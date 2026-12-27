@@ -1,0 +1,44 @@
+{
+  "name": "@clock-p/primitives",
+  "version": "0.1.0",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "bin": {
+    "check-shared": "./check-shared.js"
+  },
+  "exports": {
+    "./transform": "./transform.js",
+    "./transform.js": "./transform.js",
+    "./vite": {
+      "types": "./vite.d.cts",
+      "default": "./vite.cjs"
+    },
+    "./no-promise-chain-transform": "./no-promise-chain-transform.js",
+    "./check-shared": "./check-shared.js",
+    "./rewrite": "./rewrite.cjs",
+    "./portable-imports": "./portable-imports.cjs"
+  },
+  "dependencies": {
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@rbxts/compiler-types": "3.0.0-types.0",
+    "@rbxts/types": "1.0.963",
+    "roblox-ts": "3.0.0",
+    "vite": "8.2.1",
+    "@clock-p/buffer": "file:../buffer",
+    "@clock-p/platform-math": "file:../platform-math",
+    "@clock-p/runtime": "file:../runtime",
+    "@clock-p/skeleton": "file:../skeleton",
+    "@clock-p/compiler": "file:../compiler"
+  },
+  "peerDependencies": {
+    "@clock-p/buffer": "0.1.x",
+    "@clock-p/platform-math": "0.1.x",
+    "@clock-p/runtime": "0.1.x",
+    "@clock-p/skeleton": "0.1.x",
+    "@clock-p/compiler": "0.1.x"
+  }
+}

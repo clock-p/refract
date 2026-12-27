@@ -1,0 +1,50 @@
+{
+  "name": "@clock-p/platform-math",
+  "version": "0.1.0",
+  "types": "index.d.ts",
+  "main": "index.mjs",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    },
+    "./web": "./web.mjs",
+    "./transform": "./transform.cjs",
+    "./vite": "./vite.cjs",
+    "./vec3": {
+      "types": "./vec3.d.ts",
+      "default": "./vec3.mjs"
+    },
+    "./vec3-web": "./vec3-web.mjs",
+    "./cframe": {
+      "types": "./cframe.d.ts",
+      "default": "./cframe.mjs"
+    },
+    "./cframe-web": "./cframe-web.mjs",
+    "./vec2": {
+      "types": "./vec2.d.ts",
+      "default": "./vec2.mjs"
+    },
+    "./vec2-web": "./vec2-web.mjs",
+    "./transform.cjs": "./transform.cjs",
+    "./roblox.d.ts": "./roblox.d.ts",
+    "./color3": {
+      "types": "./color3.d.ts",
+      "default": "./color3.mjs"
+    },
+    "./color3-web": "./color3-web.mjs",
+    "./rng": {
+      "types": "./rng.d.ts",
+      "default": "./rng.mjs"
+    },
+    "./rng-web": "./rng-web.mjs"
+  },
+  "dependencies": {
+    "magic-string": "^0.30.21",
+    "typescript": "5.9.3",
+    "three": "0.185.1"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  }
+}

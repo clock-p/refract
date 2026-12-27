@@ -1,0 +1,82 @@
+{
+  "name": "@clock-p/runtime",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "tsc -p tsconfig.author.json",
+    "prepare": "npm run build"
+  },
+  "exports": {
+    "./containers": {
+      "types": "./containers.d.ts",
+      "default": "./containers.mjs"
+    },
+    "./clock": {
+      "types": "./clock.d.ts",
+      "default": "./clock.mjs"
+    },
+    "./profiler": {
+      "types": "./profiler.d.ts",
+      "default": "./profiler.mjs"
+    },
+    "./profiler-web": {
+      "types": "./profiler-web.d.ts",
+      "default": "./profiler-web.mjs"
+    },
+    "./json": {
+      "types": "./json.d.ts",
+      "default": "./json.mjs"
+    },
+    "./log": {
+      "types": "./log.d.ts",
+      "default": "./log.mjs"
+    },
+    "./transform": "./transform.cjs",
+    "./vite": {
+      "types": "./vite.d.cts",
+      "default": "./vite.cjs"
+    },
+    "./package.json": "./package.json",
+    "./flatten-class": {
+      "types": "./flatten-class.ts",
+      "roblox": "./flatten-class.ts",
+      "default": "./dist/flatten-class.js"
+    },
+    "./inline": {
+      "types": "./inline.ts",
+      "roblox": "./inline.ts",
+      "default": "./dist/inline.js"
+    },
+    "./counted-runtime": {
+      "types": "./counted-runtime.ts",
+      "roblox": "./counted-runtime.ts",
+      "default": "./dist/counted-runtime.js"
+    }
+  },
+  "dependencies": {
+    "magic-string": "^0.30.21",
+    "typescript": "5.9.3"
+  },
+  "typesVersions": {
+    "*": {
+      "flatten-class": [
+        "flatten-class.ts"
+      ],
+      "inline": [
+        "inline.ts"
+      ],
+      "counted-runtime": [
+        "counted-runtime.ts"
+      ]
+    }
+  },
+  "files": [
+    "*.ts",
+    "*.cts",
+    "*.cjs",
+    "*.mjs",
+    "dist",
+    "tests",
+    "tsconfig.author.json"
+  ]
+}

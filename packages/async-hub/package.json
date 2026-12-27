@@ -1,0 +1,42 @@
+{
+  "name": "@clock-p/async-hub",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "src",
+    "dist",
+    "tests",
+    "tsconfig.web.json",
+    "tsconfig.roblox.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/shared/index.ts",
+      "browser": "./src/shared/index.ts",
+      "default": "./dist/shared/index.js"
+    },
+    "./web": {
+      "types": "./src/web/index.ts",
+      "browser": "./src/web/index.ts",
+      "default": "./dist/web/index.js"
+    },
+    "./roblox": "./src/roblox/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.web.json",
+    "build:roblox": "rbxtsc -p tsconfig.roblox.json --type package --luau",
+    "prepare": "npm run build",
+    "test": "npm run build && npm run build:roblox && node --test tests/*.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@rbxts/compiler-types": "3.0.0-types.0",
+    "@rbxts/types": "1.0.963",
+    "roblox-ts": "3.0.0",
+    "typescript": "5.9.3",
+    "@clock-p/runtime": "file:../runtime"
+  },
+  "peerDependencies": {
+    "@clock-p/runtime": "0.1.x"
+  }
+}

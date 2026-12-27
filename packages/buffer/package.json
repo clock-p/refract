@@ -1,0 +1,31 @@
+{
+  "name": "@clock-p/buffer",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./web": {
+      "types": "./web.d.ts",
+      "default": "./web.mjs"
+    },
+    "./utf8": {
+      "types": "./utf8.d.ts",
+      "default": "./utf8.mjs"
+    },
+    "./utf8-web": {
+      "types": "./utf8-web.d.ts",
+      "default": "./utf8-web.mjs"
+    },
+    "./transform": "./transform.cjs",
+    "./vite": "./vite.cjs"
+  },
+  "dependencies": {
+    "magic-string": "^0.30.21",
+    "typescript": "5.9.3"
+  }
+}

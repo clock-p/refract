@@ -1,0 +1,45 @@
+{
+  "name": "@clock-p/skeleton",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "types": "index.d.ts",
+  "typesVersions": {
+    "*": {
+      "roblox": [
+        "src/roblox/index.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./web": {
+      "types": "./web.d.ts",
+      "default": "./web.mjs"
+    },
+    "./roblox": "./src/roblox/index.ts",
+    "./roblox.d.ts": "./roblox.d.ts",
+    "./web-host.d.ts": "./web-host.d.ts",
+    "./transform": "./transform.cjs",
+    "./transform.cjs": "./transform.cjs",
+    "./vite": {
+      "types": "./vite.d.cts",
+      "default": "./vite.cjs"
+    }
+  },
+  "dependencies": {
+    "@types/three": "0.185.4",
+    "magic-string": "^0.30.21",
+    "three": "0.185.1",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "@clock-p/platform-math": "0.1.x"
+  },
+  "devDependencies": {
+    "@clock-p/platform-math": "file:../platform-math"
+  }
+}

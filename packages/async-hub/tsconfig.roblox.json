@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "module": "commonjs",
+    "moduleDetection": "force",
+    "moduleResolution": "node",
+    "noLib": true,
+    "rootDir": "src",
+    "outDir": "out",
+    "strict": true,
+    "target": "ESNext",
+    "typeRoots": ["node_modules/@rbxts"],
+    "plugins": [{ "transform": "./node_modules/@clock-p/runtime/transform.cjs", "type": "program" }]
+  },
+  "include": ["src/shared", "src/roblox"]
+}

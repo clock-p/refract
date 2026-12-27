@@ -1,0 +1,48 @@
+/** Platform 标量数学，成员取自项目使用的 Roblox math 声明。 */
+export declare namespace Math {
+    const pi: number;
+    const huge: number;
+    const e: number;
+    const nan: number;
+    const phi: number;
+    const sqrt2: number;
+    const tau: number;
+    function abs(n: number): number;
+    function acos(n: number): number;
+    function asin(n: number): number;
+    function atan(n: number): number;
+    function atan2(y: number, x: number): number;
+    function ceil(n: number): number;
+    function cos(n: number): number;
+    function cosh(n: number): number;
+    function deg(n: number): number;
+    function exp(n: number): number;
+    function floor(n: number): number;
+    function fmod(x: number, y: number): number;
+    function frexp(n: number): [number, number];
+    function ldexp(m: number, e: number): number;
+    function log(x: number, base?: number): number;
+    function log10(n: number): number;
+    function map(x: number, inmin: number, inmax: number, outmin: number, outmax: number): number;
+    function lerp(a: number, b: number, t: number): number;
+    function max(first: number, ...rest: number[]): number;
+    function min(first: number, ...rest: number[]): number;
+    function modf(n: number): [number, number];
+    function pow(x: number, y: number): number;
+    function rad(n: number): number;
+    function random(): number;
+    function random(max: number): number;
+    function random(min: number, max: number): number;
+    function randomseed(seed: number): void;
+    function sign(n: number): number;
+    function sin(n: number): number;
+    function sinh(n: number): number;
+    function sqrt(n: number): number;
+    function tan(n: number): number;
+    function tanh(n: number): number;
+    function isnan(x: number): boolean;
+    function isinf(x: number): boolean;
+    function isfinite(x: number): boolean;
+    function noise(x: number, y?: number, z?: number): number;
+    function clamp(n: number, min: number, max: number): number;
+}
