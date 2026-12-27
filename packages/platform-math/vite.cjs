@@ -2,7 +2,7 @@ const { rewriteSource } = require("./transform.cjs");
 
 module.exports = function platformMath(options = {}) {
     return {
-        name: "bloxweb-platform-math",
+        name: "refract-platform-math",
         enforce: "pre",
         transform: {
             // 先检查共享 TS，再让 Buffer 等普通 pre 插件产生宿主原语。

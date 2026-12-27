@@ -25,7 +25,7 @@ function createFreshAllocator(ts, sourceFile, prefix) {
 }
 
 function createNamespaceImportManager(ts, factory, sourceFile, options = {}) {
-    const prefix = options.prefix ?? "__bloxweb_import";
+    const prefix = options.prefix ?? "__refract_import";
     const nextFreshName = options.nextFreshName ?? createFreshAllocator(ts, sourceFile, prefix);
     const existingNamespaceImports = new Map();
     const pending = new Map();

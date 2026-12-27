@@ -67,11 +67,11 @@ function createNodePlatformTransform(program, config, extras) {
   function fail(node, message) {
     const source = node.getSourceFile();
     const position = source.getLineAndCharacterOfPosition(node.getStart(source));
-    throw new Error(`[Bloxweb NodePlatform] ${source.fileName}:${position.line + 1}:${position.character + 1} ${message}`);
+    throw new Error(`[Refract NodePlatform] ${source.fileName}:${position.line + 1}:${position.character + 1} ${message}`);
   }
 
   function isAmbientGlobal(identifier) {
-    const original = identifier.__bloxwebAmbientGlobalOriginal
+    const original = identifier.__refractAmbientGlobalOriginal
       ?? (typeof ts.getOriginalNode === "function" ? ts.getOriginalNode(identifier) : identifier);
     function getValueSymbol(current) {
       if (current.parent !== undefined
@@ -273,21 +273,21 @@ function createNodePlatformTransform(program, config, extras) {
         if (ts.isShorthandPropertyAssignment(node)) {
           const memberName = globalMembers[node.name.text];
           if (memberName !== undefined
-            && node.__bloxwebAmbientGlobalOriginal !== undefined
-            && isAmbientGlobal(node.__bloxwebAmbientGlobalOriginal)) {
+            && node.__refractAmbientGlobalOriginal !== undefined
+            && isAmbientGlobal(node.__refractAmbientGlobalOriginal)) {
             return factory.createPropertyAssignment(factory.createIdentifier(node.name.text), runtimeMember(memberName));
           }
         }
 
         if (ts.isIdentifier(node)) {
           const memberName = globalMembers[node.text];
-          const original = node.__bloxwebAmbientGlobalOriginal
+          const original = node.__refractAmbientGlobalOriginal
             ?? (typeof ts.getOriginalNode === "function" ? ts.getOriginalNode(node) : node);
           const parent = node.parent ?? (original !== node ? original.parent : undefined);
           if (
             memberName !== undefined
             && isAmbientGlobal(node)
-            && (node.__bloxwebAmbientGlobalOriginal !== undefined
+            && (node.__refractAmbientGlobalOriginal !== undefined
               || (ts.isPropertyAccessExpression(parent) && parent.expression === node)
               || (ts.isCallExpression(parent) && parent.expression === node))
           ) {

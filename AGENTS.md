@@ -1,4 +1,4 @@
-# bloxweb
+# Refract
 
 共享 TypeScript 同时服务 Web、Node 与 Roblox。编译器依赖单一作者源码，禁止在包内另建 marker 或计数库副本。宿主实现留在绑定边界。只在这里定义通用原语和变换，领域规则和接入策略由调用方提供。
 

@@ -39,7 +39,7 @@ function createExpressions(declarations, bindings, summaries, run, visitNode) {
    * @returns {Types.InlineFileState}
    */
   function createTransformState(sourceFile) {
-    const nextFreshName = createSharedFreshAllocator(ts, sourceFile, "__bloxweb_inline");
+    const nextFreshName = createSharedFreshAllocator(ts, sourceFile, "__refract_inline");
     return {
       sourceFile,
       nextFreshName,
@@ -47,7 +47,7 @@ function createExpressions(declarations, bindings, summaries, run, visitNode) {
       ambientAliasStatements: [],
       importManager: createNamespaceImportManager(ts, factory, sourceFile, {
         nextFreshName,
-        prefix: "__bloxweb_inline",
+        prefix: "__refract_inline",
       }),
     };
   }
@@ -87,7 +87,7 @@ function createExpressions(declarations, bindings, summaries, run, visitNode) {
     }
     const aliasName = state.nextFreshName("ambient_" + dependency.name);
     const initializer = preserveOriginalNode(factory.createIdentifier(dependency.name), dependency.originalNode);
-    initializer.__bloxwebAmbientGlobalOriginal = dependency.originalNode;
+    initializer.__refractAmbientGlobalOriginal = dependency.originalNode;
     state.ambientAliasBySymbol.set(dependency.symbol, aliasName);
     state.ambientAliasStatements.push(factory.createVariableStatement(
       undefined,
@@ -181,7 +181,7 @@ function createExpressions(declarations, bindings, summaries, run, visitNode) {
       }
     }
     const clone = preserveOriginalNode(factory.createIdentifier(node.text), node);
-    clone.__bloxwebAmbientGlobalOriginal = node;
+    clone.__refractAmbientGlobalOriginal = node;
     return clone;
   }
 
@@ -367,9 +367,9 @@ function createExpressions(declarations, bindings, summaries, run, visitNode) {
         ? cloneExpression(node.objectAssignmentInitializer, expansion)
         : undefined;
       if (ambientInfo !== undefined && ts.isIdentifier(clonedValue) && clonedValue.text === node.name.text) {
-        /** @type {TS.ShorthandPropertyAssignment & { __bloxwebAmbientGlobalOriginal?: TS.Identifier }} */
+        /** @type {TS.ShorthandPropertyAssignment & { __refractAmbientGlobalOriginal?: TS.Identifier }} */
         const cloned = factory.createShorthandPropertyAssignment(clonedValue, clonedInitializer);
-        cloned.__bloxwebAmbientGlobalOriginal = node.name;
+        cloned.__refractAmbientGlobalOriginal = node.name;
         return cloned;
       }
       if (ambientInfo === undefined && ts.isIdentifier(clonedValue) && clonedValue.text === node.name.text) {

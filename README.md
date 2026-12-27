@@ -1,4 +1,4 @@
-# bloxweb
+# Refract
 
 Web、Node 与 Roblox 同源 TypeScript 原语和编译工具。按以下依赖顺序在各包执行 npm ci --install-links 与 npm test。
 

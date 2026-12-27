@@ -10,12 +10,12 @@ function createOptionalChainTransform(program, config, extras) {
   const optionalChainSupport = createOptionalChainSupport(ts);
 
   function parseStatement(sourceText) {
-    const file = ts.createSourceFile("bloxweb-optional-helper.ts", sourceText, ts.ScriptTarget.ESNext, true, ts.ScriptKind.TS);
+    const file = ts.createSourceFile("refract-optional-helper.ts", sourceText, ts.ScriptTarget.ESNext, true, ts.ScriptKind.TS);
     return file.statements[0];
   }
 
-  const helperCallStatement = parseStatement('function __bloxwebOptionalChainFunctionCall<TFunction extends (...args: never[]) => unknown>(fn: TFunction, receiver: unknown, ...restArgs: unknown[]): TFunction extends (...args: never[]) => infer TResult ? TResult : never { const callable = fn as unknown as (receiver: unknown, ...args: unknown[]) => TFunction extends (...args: never[]) => infer TResult ? TResult : never; return callable(receiver, ...restArgs); }');
-  const helperApplyStatement = parseStatement('function __bloxwebOptionalChainFunctionApply<TFunction extends (...args: never[]) => unknown>(fn: TFunction, receiver: unknown, args: unknown[]): TFunction extends (...args: never[]) => infer TResult ? TResult : never { const callable = fn as unknown as (receiver: unknown, ...args: unknown[]) => TFunction extends (...args: never[]) => infer TResult ? TResult : never; return callable(receiver, ...args); }');
+  const helperCallStatement = parseStatement('function __refractOptionalChainFunctionCall<TFunction extends (...args: never[]) => unknown>(fn: TFunction, receiver: unknown, ...restArgs: unknown[]): TFunction extends (...args: never[]) => infer TResult ? TResult : never { const callable = fn as unknown as (receiver: unknown, ...args: unknown[]) => TFunction extends (...args: never[]) => infer TResult ? TResult : never; return callable(receiver, ...restArgs); }');
+  const helperApplyStatement = parseStatement('function __refractOptionalChainFunctionApply<TFunction extends (...args: never[]) => unknown>(fn: TFunction, receiver: unknown, args: unknown[]): TFunction extends (...args: never[]) => infer TResult ? TResult : never { const callable = fn as unknown as (receiver: unknown, ...args: unknown[]) => TFunction extends (...args: never[]) => infer TResult ? TResult : never; return callable(receiver, ...args); }');
 
   return (context) => {
     const { factory } = context;
@@ -143,14 +143,14 @@ function createOptionalChainTransform(program, config, extras) {
       const hasSpread = args.some((arg) => ts.isSpreadElement(arg));
       if (hasSpread) {
         return factory.createCallExpression(
-          factory.createIdentifier("__bloxwebOptionalChainFunctionApply"),
+          factory.createIdentifier("__refractOptionalChainFunctionApply"),
           undefined,
           [createRobloxCallableCast(calleeExpression), receiverExpression, factory.createArrayLiteralExpression(args, false)],
         );
       }
 
       return factory.createCallExpression(
-        factory.createIdentifier("__bloxwebOptionalChainFunctionCall"),
+        factory.createIdentifier("__refractOptionalChainFunctionCall"),
         undefined,
         [createRobloxCallableCast(calleeExpression), receiverExpression, ...args],
       );
@@ -160,7 +160,7 @@ function createOptionalChainTransform(program, config, extras) {
       const bodyStatements = [];
       let usesCallHelper = false;
       let usesApplyHelper = false;
-      const rootTemp = factory.createUniqueName("bloxwebOptionalRoot");
+      const rootTemp = factory.createUniqueName("refractOptionalRoot");
       bodyStatements.push(createConstDeclaration(rootTemp, visitExpression(parsed.root)));
       let currentValue = rootTemp;
       let currentReceiver = undefined;
@@ -185,7 +185,7 @@ function createOptionalChainTransform(program, config, extras) {
             continue;
           }
 
-          const nextValue = factory.createUniqueName(op.kind === "prop" ? "bloxwebOptionalProp" : "bloxwebOptionalElem");
+          const nextValue = factory.createUniqueName(op.kind === "prop" ? "refractOptionalProp" : "refractOptionalElem");
           const initializer = op.kind === "prop"
             ? factory.createPropertyAccessExpression(currentValue, op.name)
             : target === "roblox" && nextOp !== undefined && nextOp.kind === "call"
@@ -203,7 +203,7 @@ function createOptionalChainTransform(program, config, extras) {
         if (op.optional) {
           bodyStatements.push(createReturnUndefinedIfNullish(currentValue));
         }
-        const nextValue = factory.createUniqueName("bloxwebOptionalCall");
+        const nextValue = factory.createUniqueName("refractOptionalCall");
         const usesRobloxDirectPropertyCall = target === "roblox" && currentRobloxCallMode === "dot-property";
         const initializer = usesRobloxDirectPropertyCall
           ? factory.createCallExpression(factory.createNonNullExpression(currentRobloxDirectCallExpression), op.typeArguments, args)
@@ -279,5 +279,5 @@ module.exports.createOptionalChainTransform = createOptionalChainTransform;
 module.exports.factory = tsJestFactory;
 module.exports.version = 1;
 Object.defineProperty(module.exports, "name", {
-  value: "ts-bloxweb-optional-chain-transform",
+  value: "ts-refract-optional-chain-transform",
 });

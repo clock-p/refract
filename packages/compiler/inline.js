@@ -52,5 +52,5 @@ module.exports.createInlineTransform = createInlineTransform;
 module.exports.factory = tsJestFactory;
 module.exports.version = 1;
 Object.defineProperty(module.exports, "name", {
-  value: "ts-bloxweb-inline-transform",
+  value: "ts-refract-inline-transform",
 });

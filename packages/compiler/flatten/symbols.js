@@ -166,7 +166,7 @@ function createSymbols(program, config, extras) {
   }
 
   function markFlattenSyntheticLocal(node) {
-    node.__bloxwebFlattenSyntheticLocal = true;
+    node.__refractFlattenSyntheticLocal = true;
     return node;
   }
 

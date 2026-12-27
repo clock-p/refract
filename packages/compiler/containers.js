@@ -37,7 +37,7 @@ function createArrayLengthTransform(program, config, extras) {
     function getCountedRuntimeAccess(helperName) {
       needsCountedRuntimeImport = true;
       if (countedRuntimeNamespace === undefined) {
-        countedRuntimeNamespace = factory.createUniqueName("__bloxwebCountedRuntime");
+        countedRuntimeNamespace = factory.createUniqueName("__refractCountedRuntime");
       }
       return factory.createPropertyAccessExpression(countedRuntimeNamespace, helperName);
     }
@@ -47,13 +47,13 @@ function createArrayLengthTransform(program, config, extras) {
 
       if (containerKind === "counted-map") {
         if (countedMapSizesBinding === undefined) {
-          countedMapSizesBinding = factory.createUniqueName("__bloxwebCountedMapSizes");
+          countedMapSizesBinding = factory.createUniqueName("__refractCountedMapSizes");
         }
         return countedMapSizesBinding;
       }
 
       if (countedSetSizesBinding === undefined) {
-        countedSetSizesBinding = factory.createUniqueName("__bloxwebCountedSetSizes");
+        countedSetSizesBinding = factory.createUniqueName("__refractCountedSetSizes");
       }
       return countedSetSizesBinding;
     }

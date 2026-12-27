@@ -412,16 +412,16 @@ test("transform 会改写 CountedMap/CountedSet 的构造、写操作与 .size",
     "const b = set.size;",
   ].join("\n"));
 
-  assert.match(output, /import \* as __bloxwebCountedRuntime(?:_\d+)? from "@clock-p\/runtime\/counted-runtime"/);
-  assert.match(output, /const __bloxwebCountedMapSizes(?:_\d+)? = __bloxwebCountedRuntime(?:_\d+)?\.countedMapSizes/);
-  assert.match(output, /const __bloxwebCountedSetSizes(?:_\d+)? = __bloxwebCountedRuntime(?:_\d+)?\.countedSetSizes/);
-  assert.match(output, /const map = __bloxwebCountedRuntime(?:_\d+)?\.createCountedMap/);
-  assert.match(output, /__bloxwebCountedMapSizes(?:_\d+)?\.set\(/);
-  assert.match(output, /__bloxwebCountedSetSizes(?:_\d+)?\.set\(/);
+  assert.match(output, /import \* as __refractCountedRuntime(?:_\d+)? from "@clock-p\/runtime\/counted-runtime"/);
+  assert.match(output, /const __refractCountedMapSizes(?:_\d+)? = __refractCountedRuntime(?:_\d+)?\.countedMapSizes/);
+  assert.match(output, /const __refractCountedSetSizes(?:_\d+)? = __refractCountedRuntime(?:_\d+)?\.countedSetSizes/);
+  assert.match(output, /const map = __refractCountedRuntime(?:_\d+)?\.createCountedMap/);
+  assert.match(output, /__refractCountedMapSizes(?:_\d+)?\.set\(/);
+  assert.match(output, /__refractCountedSetSizes(?:_\d+)?\.set\(/);
   assert.ok(!/countedMapSet\(/.test(output));
   assert.ok(!/countedSetAdd\(/.test(output));
-  assert.match(output, /const a = __bloxwebCountedMapSizes(?:_\d+)?\.get\(map\) as number/);
-  assert.match(output, /const b = __bloxwebCountedSetSizes(?:_\d+)?\.get\(set\) as number/);
+  assert.match(output, /const a = __refractCountedMapSizes(?:_\d+)?\.get\(map\) as number/);
+  assert.match(output, /const b = __refractCountedSetSizes(?:_\d+)?\.get\(set\) as number/);
 });
 
 test("transform 能处理前序 transform 生成的无 parent .size 访问", () => {
@@ -463,7 +463,7 @@ test("transform 能处理前序 transform 生成的无 parent .size 访问", () 
   const output = ts.createPrinter().printFile(transformed.transformed[0]);
   transformed.dispose();
 
-  assert.match(output, /__bloxwebCountedMapSizes(?:_\d+)?\.get\(map\) as number/);
+  assert.match(output, /__refractCountedMapSizes(?:_\d+)?\.get\(map\) as number/);
   fs.rmSync(tempDir, { recursive: true, force: true });
 });
 
@@ -477,7 +477,7 @@ test("transform 会正确保留 CountedMap.set 参数求值顺序", () => {
   const callMatches = output.match(/somefunc\(1\)/g) ?? [];
   assert.equal(callMatches.length, 1);
   assert.ok(!/countedMapSet\(/.test(output));
-  assert.match(output, /__bloxwebCountedMapSizes(?:_\d+)?\.set\(/);
+  assert.match(output, /__refractCountedMapSizes(?:_\d+)?\.set\(/);
 });
 
 test("transform 会在表达式上下文内联改写 CountedMap/CountedSet 写操作", () => {
@@ -500,8 +500,8 @@ test("transform 会在表达式上下文内联改写 CountedMap/CountedSet 写�
   assert.ok(!/countedSetDelete\(/.test(output));
   assert.ok(!/countedSetClear\(/.test(output));
   assert.match(output, /wrap\(\(function \(\)/);
-  assert.match(output, /__bloxwebCountedMapSizes(?:_\d+)?\.set\(/);
-  assert.match(output, /__bloxwebCountedSetSizes(?:_\d+)?\.set\(/);
+  assert.match(output, /__refractCountedMapSizes(?:_\d+)?\.set\(/);
+  assert.match(output, /__refractCountedSetSizes(?:_\d+)?\.set\(/);
 });
 
 test("transform 不改写 String.length 写访问", () => {

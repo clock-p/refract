@@ -10,7 +10,7 @@ const { runtimeRoot, syncRuntime } = require("../runtime-source");
 const preset = require("../preset");
 
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "bloxweb-consumer-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "refract-consumer-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, "src"));
   fs.symlinkSync(path.resolve(__dirname, "../node_modules"), path.join(root, "node_modules"), "junction");

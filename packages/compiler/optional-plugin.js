@@ -3,7 +3,7 @@
 const { collectUnsupportedOptionalChains } = require("./optional-support.js");
 
 const DIAGNOSTIC_CODE = 91001;
-const DIAGNOSTIC_SOURCE = "ts-bloxweb-optional-chain";
+const DIAGNOSTIC_SOURCE = "ts-refract-optional-chain";
 
 function createOptionalChainDiagnostic(ts, sourceFile, unsupported) {
   return {
