@@ -35,6 +35,7 @@
     "./color3-web": "./color3-web.mjs",
     "./rng": {
       "types": "./rng.d.ts",
+      "roblox": "./src/rng.ts",
       "default": "./rng.mjs"
     },
     "./rng-web": "./rng-web.mjs"
@@ -45,6 +46,19 @@
     "three": "0.185.1"
   },
   "scripts": {
+    "build": "tsc -p tsconfig.author.json",
+    "prepare": "npm run build",
     "test": "node --test tests/*.test.cjs"
-  }
+  },
+  "files": [
+    "*.ts",
+    "*.cts",
+    "*.cjs",
+    "*.mjs",
+    "src",
+    "dist",
+    "tests",
+    "tsconfig.author.json",
+    "LICENSE-Luau.txt"
+  ]
 }

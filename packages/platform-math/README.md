@@ -21,6 +21,25 @@
 | [`/color3`](color3.d.ts) | `Color3.create(1, 0, 0)` 与 `Color3.fromRGB(255, 0, 0)` 都表示 sRGB 红色。用 `Color3.r(c)` 等读取，`Color3.equals(a, b)` 按值比较，禁止比较对象身份。见[通道与格式测试](tests/color3.test.cjs)。 |
 | [`/rng`](rng.d.ts) | `Rng.create(seed)` 创建独立可变流，省略种子取宿主熵。仅承诺同平台、同版本、同种子与调用顺序可复现。`Rng.clone(r)` 从当前位置复制，随后各自推进。句柄可用 `===`。`nextInteger` 在有符号 32 位整数范围内取闭区间，`nextNumber` 默认取 `[0, 1)`，显式范围左闭右开，端点相等返回该端点。两者都要求下界不大于上界，浮点区间宽度必须有限。`shuffle` 原地修改致密数组，禁止空洞或 `undefined`。见[种子与区间测试](tests/rng.test.cjs)。 |
 
+### 确定性随机流
+
+从同一入口导入 [`DeterministicRng`](src/rng.ts)。同一个整数状态按相同的调用顺序推进，JS 与 Luau 都使用 Park–Miller 序列。宿主流只需在开始新一轮时提供一个种子。
+
+```ts
+import { Rng, DeterministicRng } from "@clock-p/platform-math/rng";
+
+const seed = Rng.nextInteger(Rng.create(), 1, DeterministicRng.MAX_STATE);
+const stream = DeterministicRng.create(seed, 1597);
+const value = DeterministicRng.nextNumber(stream);
+const saved = DeterministicRng.getState(stream);
+const resumed = DeterministicRng.fromState(saved);
+```
+
+- `create(seed, offset = 0)` 要求两个非负安全整数。初始状态是二者之和模 2147483646 再加 1。读档先校验状态为 1 到 `MAX_STATE` 的整数，调用 `fromState` 原样恢复。`clone` 复制当前位置。
+- `nextNumber(r, min = 0, max = 1)` 按 `state / 2147483647` 缩放，默认范围为 (0, 1)。`nextInteger(r, min, max)` 接受包含两端、跨度为 1 到 2147483646 个值的整数区间，舍弃不足一组的尾部，可能推进多次。`shuffle` 原地打乱稠密数组。
+- 直接保存整数的调用方可以用 `initialState` 初始化，用 `nextState` 每次推进一步，再用 `toNumber` 转换当前值。手动指定相邻小种子时，首次数值会很接近。做分布统计时从宿主流分散取种并记下样本。
+- 包安装时由同一份 `src/rng.ts` 生成 JS 和声明。使用该类的 Roblox 工程将 `@clock-p/platform-math/rng` 映射到该源码，把 `src` 加入编译范围并挂载产物。`Rng` 仍直接降到宿主，单独使用它的工程无需挂载。见[序列和混合导入测试](tests/deterministic-rng.test.cjs)。
+
 ## 共享源码的宿主 API 禁令
 
 双栈工程选入共享源码门禁的 TS、Web JS 和类型声明禁止直接引用各端原生数学、向量／位姿、固定字节存储、骨骼、单调时钟、采样、JSON 和日志 API／类型，须统一改用公共包替换：

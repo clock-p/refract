@@ -210,6 +210,10 @@ function preserveFileHeader(ts, f, original, statements, removedFirst) {
     statements.unshift(ts.setSyntheticLeadingComments(marker, header));
 }
 
+function sharedRngImports(decl) {
+    return decl.importClause.namedBindings.elements.filter(e => (e.propertyName ?? e.name).text === "DeterministicRng");
+}
+
 function transform(program, config = {}, extras = {}) {
     const ts = extras.ts ?? require("typescript");
     const checker = program.getTypeChecker();
@@ -243,7 +247,14 @@ function transform(program, config = {}, extras = {}) {
             const original = ts.getOriginalNode(node);
             if (plan.imports.has(original)) return undefined;
             for (const module of plan.spatialPlans) {
-                if (module.imports.has(original)) return undefined;
+                if (module.imports.has(original)) {
+                    const keep = sharedRngImports(original);
+                    if (!keep.length) return undefined;
+                    const clause = node.importClause;
+                    return f.updateImportDeclaration(node, node.modifiers, f.updateImportClause(clause,
+                        clause.isTypeOnly, clause.name, f.updateNamedImports(clause.namedBindings, keep)),
+                        node.moduleSpecifier, node.attributes);
+                }
                 const edit = module.edits.get(original);
                 if (edit) return spatial.lowerSpatial(ts, f, target, module, edit, node, visit);
             }
@@ -299,6 +310,10 @@ function rewriteSource(source, fileName, target, enforce = false, options = {}) 
         const api = spatial.apis.find(api => api.moduleName === name);
         if (api) resolved = path.join(__dirname, name.split("/").pop() + ".d.ts");
         if (name === "./vec3" && path.dirname(containingFile) === __dirname) resolved = path.join(__dirname, "vec3.d.ts");
+        if ((name === "./dist/rng" || name === "./rng-host") && containingFile === path.join(__dirname, "rng.d.ts"))
+            resolved = path.join(__dirname, name + ".d.ts");
+        if (name === "../rng-host" && containingFile === path.join(__dirname, "dist/rng.d.ts"))
+            resolved = path.join(__dirname, "rng-host.d.ts");
         if (name === "@clock-p/buffer" || name === "@clock-p/buffer/utf8") {
             let bufferDir;
             try {
@@ -350,6 +365,18 @@ function rewriteSource(source, fileName, target, enforce = false, options = {}) 
         result.overwrite(node.getStart(file), node.end, path.map(part => part === plan.webBinding ? name : part).join("."));
     }
     for (const decl of plan.spatialPlans.flatMap(module => [...module.imports])) {
+        const keep = sharedRngImports(decl);
+        if (keep.length) {
+            const bindings = decl.importClause.namedBindings;
+            const keepTypes = target === "web" && !/\.[cm]?jsx?$/.test(fileName);
+            const names = bindings.elements.flatMap(e => {
+                if (keep.includes(e)) return [e.getText(file)];
+                if (!keepTypes) return [];
+                return [(decl.importClause.isTypeOnly || e.isTypeOnly ? "" : "type ") + e.getText(file)];
+            });
+            result.overwrite(bindings.getStart(file), bindings.end, "{ " + names.join(", ") + " }");
+            continue;
+        }
         if (target === "web" && /\.[cm]?jsx?$/.test(fileName)) {
             result.remove(decl.getStart(file), decl.end);
             continue;

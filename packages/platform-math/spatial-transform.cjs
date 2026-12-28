@@ -89,8 +89,12 @@ function inspectSpatial(ts, checker, file, target, enforce, fail, api) {
         const clause = statement.importClause;
         if (!ts.isImportDeclaration(statement) || clause?.name || !clause?.namedBindings
             || !ts.isNamedImports(clause.namedBindings)) fail(file, statement, "请在调用点显式导入 " + api.name);
+        let lower = false;
         for (const element of clause.namedBindings.elements) {
             const exported = (element.propertyName ?? element.name).text;
+            // 同入口的共享类保留普通导入。只有宿主句柄需要原语降级。
+            if (api === rng && exported === "DeterministicRng") continue;
+            lower = true;
             if (api === frame && exported === "RotationOrder") {
                 orderBindings.add(checker.getSymbolAtLocation(element.name));
                 continue;
@@ -98,7 +102,7 @@ function inspectSpatial(ts, checker, file, target, enforce, fail, api) {
             if (exported !== api.name) fail(file, element, "未知的 " + api.name + " 导出");
             bindings.add(checker.getSymbolAtLocation(element.name));
         }
-        imports.add(statement);
+        if (lower) imports.add(statement);
     }
     function platformValue(node) {
         const type = checker.getNonNullableType(checker.getTypeAtLocation(node));

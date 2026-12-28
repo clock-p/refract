@@ -21,8 +21,8 @@ declare module "./color3" {
     interface Color3Host { readonly color: EngineColor3; }
 }
 
-import "./rng";
+import "./rng-host";
 type EngineRandom = Random;
-declare module "./rng" {
+declare module "./rng-host" {
     interface RngHost { readonly random: EngineRandom; }
 }
